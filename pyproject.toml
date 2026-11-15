@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-canary"
+version = "0.1.0"
+description = "Cryptographic honeytokens and taint canary tripwires for autonomous AI agents — zero false-positive prompt injection detection"
+readme = "README.md"
+authors = [{ name = "Lakshitha Dananjaya", email = "devsoniclk@users.noreply.github.com" }]
+license = "MIT"
+dependencies = []
+requires-python = ">=3.9"
+
+[project.scripts]
+agent-canary = "agent_canary.cli:main"
