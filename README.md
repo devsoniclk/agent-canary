@@ -23,7 +23,7 @@ Traditional prompt-injection defenses rely on secondary LLM judges (expensive, h
 ### Installation
 
 ```bash
-pip install agent-canary
+pip install "git+https://github.com/devsoniclk/agent-canary.git"
 ```
 
 ---
