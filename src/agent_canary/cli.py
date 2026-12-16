@@ -1,5 +1,6 @@
 import argparse
 import os
+import re
 import sys
 from .engine import CanaryEngine, find_canary_strings
 
@@ -25,6 +26,12 @@ def main():
     engine = CanaryEngine(master_secret=secret)
 
     if args.command == "plant":
+        # "check" only finds token ids made of letters, digits and
+        # underscores, so a token planted under any other name could never
+        # be caught by it.
+        if not re.fullmatch(r"\w+", args.name):
+            gen_parser.error("name must use only letters, digits and underscores, "
+                             "or 'check' cannot find the token")
         token = engine.plant(args.name, decoy_type=args.type)
         print(token)
         if secret is None:
