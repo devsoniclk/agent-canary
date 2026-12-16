@@ -57,12 +57,18 @@ except SecurityError as e:
 
 #### 2. CLI Usage
 ```bash
+# Use the same secret for plant and check so check can verify signatures
+export AGENT_CANARY_SECRET="a long random value"
+
 # Plant a token in CI/CD or prompt pipelines
 agent-canary plant db_creds --type api_key
 
-# Check tool outputs or logs for canary leaks
+# Check tool outputs or logs for canary leaks (exit code 1 when found)
 agent-canary check "log payload string"
+agent-canary check --file agent.log
 ```
+
+`check` looks for anything shaped like a canary token, so it works in a separate process from `plant`. With `AGENT_CANARY_SECRET` set it also reports whether each token's signature is valid. Base64 detection needs the planted tokens, so it is done by `CanaryEngine.inspect` in your own code. Use names made of letters, digits and underscores so `check` can find them.
 
 ---
 
