@@ -76,3 +76,13 @@ def test_cli_check_detects_token_from_separate_plant(monkeypatch, capsys):
         main()
     assert exc.value.code == 1
     assert "'verified': True" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("name", ["prod-db", "db.main", "my key", ""])
+def test_cli_plant_rejects_names_check_cannot_find(monkeypatch, name):
+    from agent_canary.cli import main
+
+    monkeypatch.setattr("sys.argv", ["agent-canary", "plant", name])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2
